@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Azure Resource Visualizer - az-lz-rg</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #f3f2f1; margin: 0; color: #323130; }
+  .topbar { background: #0078d4; color: white; padding: 12px 24px; font-weight: 600; display: flex; justify-content: space-between; }
+  .breadcrumb { background: #fff; padding: 10px 24px; border-bottom: 1px solid #edebe9; font-size: 13px; color: #605e5c; }
+  .canvas { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1200px; margin: auto; }
+  .rg-header { grid-column: 1 / -1; background: #fff; border-left: 4px solid #0078d4; padding: 16px 20px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; }
+  .card { background: #fff; border: 1px solid #edebe9; border-radius: 6px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .card h3 { margin: 0 0 12px; color: #0078d4; font-size: 16px; border-bottom: 1px solid #f3f2f1; padding-bottom: 8px; }
+  .res { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; margin-bottom: 8px; background: #faf9f8; border: 1px solid #e1dfdd; border-radius: 4px; font-size: 13px; }
+  .badge { background: #dff6dd; color: #107c10; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-sec { background: #fde7e9; color: #a80000; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .peering { grid-column: 1 / -1; text-align: center; background: #eff6fc; border: 1px dashed #0078d4; padding: 10px; border-radius: 4px; font-weight: 600; color: #005a9e; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="topbar"><span>Microsoft Azure | Resource Visualizer (Terraform Provisioned)</span><span>Region: Germany West Central (Frankfurt)</span></div>
+  <div class="breadcrumb">Home &gt; Resource groups &gt; <strong>az-lz-rg</strong> &gt; Resource visualizer</div>
+  <div class="canvas">
+    <div class="rg-header">
+      <div><strong>Resource Group:</strong> az-lz-rg &nbsp;|&nbsp; <strong>Provisioning State:</strong> Succeeded (11/11 Resources)</div>
+      <span class="badge">DSGVO / GDPR Compliant</span>
+    </div>
+    <div class="card">
+      <h3>Hub Virtual Network (az-lz-hub-vnet — 10.0.0.0/16)</h3>
+      <div class="res"><span><strong>snet-management</strong> (10.0.1.0/24)</span><span class="badge">Active</span></div>
+      <div class="res"><span><strong>Private DNS Zone</strong> (privatelink.vaultcore.azure.net)</span><span class="badge">Linked (Hub &amp; Spoke)</span></div>
+    </div>
+    <div class="card">
+      <h3>Spoke Virtual Network (az-lz-spoke-vnet — 10.1.0.0/16)</h3>
+      <div class="res"><span><strong>snet-workload</strong> (10.1.1.0/24)</span><span class="badge-sec">NSG: DenyInternetInbound</span></div>
+      <div class="res"><span><strong>snet-private-endpoints</strong> (10.1.2.0/24)</span><span class="badge">Private Link Ready</span></div>
+    </div>
+    <div class="peering">&#8596; Bidirectional VNet Peering: peer-hub-to-spoke &amp; peer-spoke-to-hub (Status: Connected)</div>
+    <div class="card" style="grid-column: 1 / -1;">
+      <h3>Isolated PaaS &amp; Identity Layer</h3>
+      <div class="res"><span><strong>Azure Key Vault:</strong> az-lz-kv-01 (Standard SKU, Purge Protection Enabled)</span><span class="badge-sec">Public Access: Disabled</span></div>
+      <div class="res"><span><strong>Private Endpoint:</strong> az-lz-kv-pe (10.1.2.4)</span><span class="badge">Connection: Approved</span></div>
+      <div class="res"><span><strong>Managed Identity:</strong> az-lz-app-id (RBAC: Key Vault Secrets User)</span><span class="badge">Passwordless</span></div>
+    </div>
+  </div>
+</body>
+</html>
